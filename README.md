@@ -9,6 +9,7 @@ Source of the Linnove website, [www.linnove.com](https://www.linnove.com/). Stat
 | `docs/index.html` | The page. One self-contained file: styles, fonts and script are inside it. |
 | `docs/og.png` | The preview picture shown when the site is shared (1200 × 630). |
 | `docs/favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `logo.png` | Icons and logo. |
+| `docs/privacy-policy.html` | The privacy page, served at `/privacy-policy`. To update when a form service or audience measurement is added. |
 | `docs/404.html` | The page shown for an address that does not exist. |
 | `docs/robots.txt`, `docs/sitemap.xml` | What search engines read first. |
 | `docs/.nojekyll` | Tells GitHub Pages to serve the files as they are. |

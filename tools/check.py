@@ -54,7 +54,7 @@ try:
     need({"Organization", "WebSite", "WebPage"} <= set(kinds), "structured data parses: " + ", ".join(kinds))
 except Exception as exc:  # noqa: BLE001
     need(False, f"structured data does not parse: {exc}")
-for name in ("favicon.svg", "favicon.png", "apple-touch-icon.png", "logo.png", "404.html", "robots.txt", "sitemap.xml", ".nojekyll"):
+for name in ("favicon.svg", "favicon.png", "apple-touch-icon.png", "logo.png", "404.html", "privacy-policy.html", "robots.txt", "sitemap.xml", ".nojekyll"):
     need((DOCS / name).exists(), f"{name} is there")
 
 print("Links inside the page")
