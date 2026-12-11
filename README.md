@@ -13,7 +13,7 @@ Source of the Linnove website, [www.linnove.com](https://www.linnove.com/). Stat
 | `docs/404.html` | The page shown for an address that does not exist. |
 | `docs/robots.txt`, `docs/sitemap.xml` | What search engines read first. |
 | `docs/.nojekyll` | Tells GitHub Pages to serve the files as they are. |
-| `docs/CNAME` | The site's own address (`www.linnove.com`). Added the day the domain is switched, not before: with it, the test address redirects to the domain. |
+| `docs/CNAME` | The site's own address (`www.linnove.com`). GitHub Pages reads it: do not remove it, or the site falls back to its github.io address. |
 | `tools/check.py` | Checks to run before publishing. |
 | `tools/make_assets.py` | Rebuilds the pictures from the page. |
 
