@@ -57,6 +57,19 @@ except Exception as exc:  # noqa: BLE001
 for name in ("favicon.svg", "favicon.png", "apple-touch-icon.png", "logo.png", "404.html", "privacy-policy.html", "robots.txt", "sitemap.xml", ".nojekyll"):
     need((DOCS / name).exists(), f"{name} is there")
 
+print("Pictures")
+refs = set()
+for m in re.finditer(r'\s(?:src|srcset)="([^"]+)"', src):
+    for part in m.group(1).split(","):
+        u = part.strip().split(" ")[0]
+        if u and not u.startswith(("data:", "http:", "https:", "#")):
+            refs.add(u)
+gone = sorted(u for u in refs if not (DOCS / u).exists())
+need(not gone, f"{len(refs)} picture files referenced, missing: {gone or 'none'}")
+imgs = re.findall(r"<img\b[^>]*>", src)
+bare = [i[:80] for i in imgs if " alt=" not in i or " width=" not in i or " height=" not in i]
+need(not bare, f"{len(imgs)} pictures in the page, each with a description, a width and a height")
+
 print("Links inside the page")
 ids = set(re.findall(r'\sid="([^"]+)"', src))
 anchors = set(re.findall(r'href="#([^"]+)"', src))
